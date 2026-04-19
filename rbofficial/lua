@@ -1,0 +1,259 @@
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Remove old GUI
+local old = playerGui:FindFirstChild("JadeXTradeGui")
+if old then
+	old:Destroy()
+end
+
+--// ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SammyXTradeGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = playerGui
+
+--// Toggle button
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.Size = UDim2.new(0, 95, 0, 32)
+ToggleButton.Position = UDim2.new(0, 15, 0.5, -16)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Text = "Hide GUI"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextScaled = true
+ToggleButton.Font = Enum.Font.FredokaOne
+ToggleButton.ZIndex = 20
+
+local tCorner = Instance.new("UICorner")
+tCorner.CornerRadius = UDim.new(0, 10)
+tCorner.Parent = ToggleButton
+
+local tStroke = Instance.new("UIStroke")
+tStroke.Color = Color3.fromRGB(35, 35, 35)
+tStroke.Thickness = 1.5
+tStroke.Parent = ToggleButton
+
+--// Main Frame (smaller + darker like image)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.Size = UDim2.new(0, 300, 0, 235)
+MainFrame.Position = UDim2.new(0.5, -150, 0.5, -117)
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = true
+MainFrame.ZIndex = 5
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 14)
+mainCorner.Parent = MainFrame
+
+-- subtle border only (NO shadow image = no black glitch)
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(18, 18, 18)
+mainStroke.Thickness = 1
+mainStroke.Transparency = 0
+mainStroke.Parent = MainFrame
+
+--// Title
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1, 0, 0, 42)
+Title.Position = UDim2.new(0, 0, 0, 4)
+Title.Text = "Trade Scam"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.FredokaOne
+Title.ZIndex = 6
+
+--// Divider line
+local Divider = Instance.new("Frame")
+Divider.Parent = MainFrame
+Divider.Size = UDim2.new(0.9, 0, 0, 1)
+Divider.Position = UDim2.new(0.05, 0, 0, 39)
+Divider.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+Divider.BorderSizePixel = 0
+Divider.ZIndex = 6
+
+--// Version
+local Version = Instance.new("TextLabel")
+Version.Name = "Version"
+Version.Parent = MainFrame
+Version.BackgroundTransparency = 1
+Version.Size = UDim2.new(1, 0, 0, 16)
+Version.Position = UDim2.new(0, 0, 0, 42)
+Version.Text = "v1.0"
+Version.TextColor3 = Color3.fromRGB(255, 255, 255)
+Version.TextScaled = true
+Version.Font = Enum.Font.GothamBold
+Version.ZIndex = 6
+
+--// Watermark
+local Watermark = Instance.new("TextLabel")
+Watermark.Name = "Watermark"
+Watermark.Parent = MainFrame
+Watermark.BackgroundTransparency = 1
+Watermark.Size = UDim2.new(1, -8, 0, 14)
+Watermark.Position = UDim2.new(0, 4, 1, -17)
+Watermark.Text = "@sammyxscriptz"
+Watermark.TextColor3 = Color3.fromRGB(110, 110, 110)
+Watermark.TextScaled = true
+Watermark.Font = Enum.Font.GothamBold
+Watermark.TextXAlignment = Enum.TextXAlignment.Right
+Watermark.ZIndex = 6
+
+--// Button maker (closer to image)
+local function createButton(name, text, y, color, strokeColor, textSize)
+	local btn = Instance.new("TextButton")
+	btn.Name = name
+	btn.Parent = MainFrame
+	btn.Size = UDim2.new(0, 218, 0, 42)
+	btn.Position = UDim2.new(0.5, -109, 0, y)
+	btn.BackgroundColor3 = color
+	btn.BorderSizePixel = 0
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.TextScaled = false
+	btn.TextSize = textSize or 18
+	btn.Font = Enum.Font.FredokaOne
+	btn.AutoButtonColor = true
+	btn.ZIndex = 7
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = btn
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = strokeColor
+	stroke.Thickness = 1.5
+	stroke.Parent = btn
+
+	-- fake outlined text (like image)
+	local outline = Instance.new("TextLabel")
+	outline.Name = "Outline"
+	outline.Parent = btn
+	outline.BackgroundTransparency = 1
+	outline.Size = UDim2.new(1, 0, 1, 0)
+	outline.Position = UDim2.new(0, 2, 0, 2)
+	outline.Text = text
+	outline.TextColor3 = Color3.fromRGB(35, 35, 35)
+	outline.TextTransparency = 0.2
+	outline.TextScaled = false
+	outline.TextSize = textSize or 18
+	outline.Font = Enum.Font.FredokaOne
+	outline.ZIndex = 7
+
+	btn.ZIndex = 8
+	return btn
+end
+
+-- Buttons (visual only)
+local ForceAccept = createButton(
+	"ForceAccept",
+	"Force Accept",
+	68,
+	Color3.fromRGB(25, 191, 245),
+	Color3.fromRGB(10, 150, 200),
+	17
+)
+
+local FreezeVictim = createButton(
+	"FreezeVictim",
+	"Freeze Victim",
+	122,
+	Color3.fromRGB(255, 72, 72),
+	Color3.fromRGB(200, 35, 35),
+	17
+)
+
+local ForceGiveAll = createButton(
+	"ForceGiveAll",
+	"Force Give All\nBrainrot",
+	176,
+	Color3.fromRGB(130, 55, 255),
+	Color3.fromRGB(90, 30, 180),
+	15
+)
+
+-- Visual click effect only
+local function clickFX(btn)
+	local original = btn.BackgroundColor3
+	btn.BackgroundColor3 = original:Lerp(Color3.new(1,1,1), 0.08)
+	task.wait(0.08)
+	btn.BackgroundColor3 = original
+end
+
+ForceAccept.MouseButton1Click:Connect(function()
+	clickFX(ForceAccept)
+	print("@sammyxscriptz clicked Force Accept (visual only)")
+end)
+
+FreezeVictim.MouseButton1Click:Connect(function()
+	clickFX(FreezeVictim)
+	print("@sammyxscriptz clicked Freeze Victim (visual only)")
+end)
+
+ForceGiveAll.MouseButton1Click:Connect(function()
+	clickFX(ForceGiveAll)
+	print("@jadescriptz clicked Force Give All Brainrot (visual only)")
+end)
+
+--// Toggle ON/OFF
+local opened = true
+ToggleButton.MouseButton1Click:Connect(function()
+	opened = not opened
+	MainFrame.Visible = opened
+	ToggleButton.Text = opened and "Hide GUI" or "Show GUI"
+end)
+
+--// Draggable (PC + MOBILE)
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+
+local function updateDrag(input)
+	local delta = input.Position - dragStart
+	MainFrame.Position = UDim2.new(
+		startPos.X.Scale,
+		startPos.X.Offset + delta.X,
+		startPos.Y.Scale,
+		startPos.Y.Offset + delta.Y
+	)
+end
+
+MainFrame.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = MainFrame.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+MainFrame.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+UIS.InputChanged:Connect(function(input)
+	if dragging and input == dragInput then
+		updateDrag(input)
+	end
+end)
